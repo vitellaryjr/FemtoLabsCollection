@@ -246,6 +246,7 @@ payload = "if self.ability.set == 'Enhanced' then self.ability.consumeable = nil
 match_indent = true
 
 # define last used twilight or spectral card i love stealing from vit
+# hi! -vit
 [[patches]]
 [patches.pattern]
 target = "card.lua"

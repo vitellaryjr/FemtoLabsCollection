@@ -91,10 +91,13 @@ local std1 = SMODS.Booster({
         name = "Nightfall Pack",
         group_name = "Nightfall Pack",
         text = {
+            -- "Choose {C:attention}#1#{} of up to",
+            -- "{C:attention}#2#{C:femtolabscollection_twilight} Twilight{} cards to be",
+            -- "added to your {C:attention}consumables",
+            -- "{C:inactive}(Must have room)",
             "Choose {C:attention}#1#{} of up to",
-            "{C:attention}#2#{C:femtolabscollection_twilight} Twilight{} cards to be",
-            "added to your {C:attention}consumables",
-            "{C:inactive}(Must have room)",
+            "{C:attention}#2#{C:femtolabscollection_twilight} Twilight{} cards to",
+            "be used immediately",
         }
     },
     config = { extra = 2, choose = 1 },
@@ -103,10 +106,10 @@ local std1 = SMODS.Booster({
     discovered = true,
     cost = 4,
     weight = 0.5,
-    draw_hand = false,
+    draw_hand = true,
     kind = "p_flc_twilight",
-    select_card = "consumeables",
-    select_exclusions = {'c_femtoLabsCollection_samsara'}
+    -- select_card = "consumeables",
+    -- select_exclusions = {'c_femtoLabsCollection_samsara'}
 })
 
 std1.loc_vars = function(self, loc_vars, card)
@@ -138,10 +141,13 @@ local std2 = SMODS.Booster({
         name = "Nightfall Pack",
         group_name = "Nightfall Pack",
         text = {
+            -- "Choose {C:attention}#1#{} of up to",
+            -- "{C:attention}#2#{C:femtolabscollection_twilight} Twilight{} cards to be",
+            -- "added to your {C:attention}consumables",
+            -- "{C:inactive}(Must have room)",
             "Choose {C:attention}#1#{} of up to",
-            "{C:attention}#2#{C:femtolabscollection_twilight} Twilight{} cards to be",
-            "added to your {C:attention}consumables",
-            "{C:inactive}(Must have room)",
+            "{C:attention}#2#{C:femtolabscollection_twilight} Twilight{} cards to",
+            "be used immediately",
         }
     },
     config = { extra = 2, choose = 1 },
@@ -150,10 +156,10 @@ local std2 = SMODS.Booster({
     discovered = true,
     cost = 4,
     weight = 0.5,
-    draw_hand = false,
+    draw_hand = true,
     kind = "p_flc_twilight",
-    select_card = "consumeables",
-    select_exclusions = {'c_femtoLabsCollection_samsara'}
+    -- select_card = "consumeables",
+    -- select_exclusions = {'c_femtoLabsCollection_samsara'}
 })
 
 std2.loc_vars = function(self, loc_vars, card)
@@ -185,10 +191,13 @@ local jumbo = SMODS.Booster({
         name = "Jumbo Nightfall Pack",
         group_name = "Nightfall Pack",
         text = {
+            -- "Choose {C:attention}#1#{} of up to",
+            -- "{C:attention}#2#{C:femtolabscollection_twilight} Twilight{} cards to be",
+            -- "added to your {C:attention}consumables",
+            -- "{C:inactive}(Must have room)",
             "Choose {C:attention}#1#{} of up to",
-            "{C:attention}#2#{C:femtolabscollection_twilight} Twilight{} cards to be",
-            "added to your {C:attention}consumables",
-            "{C:inactive}(Must have room)",
+            "{C:attention}#2#{C:femtolabscollection_twilight} Twilight{} cards to",
+            "be used immediately",
         }
     },
     config = { extra = 4, choose = 1 },
@@ -197,10 +206,10 @@ local jumbo = SMODS.Booster({
     discovered = true,
     cost = 6,
     weight = 0.5,
-    draw_hand = false,
+    draw_hand = true,
     kind = "p_flc_twilight",
-    select_card = "consumeables",
-    select_exclusions = {'c_femtoLabsCollection_samsara'}
+    -- select_card = "consumeables",
+    -- select_exclusions = {'c_femtoLabsCollection_samsara'}
 })
 
 jumbo.loc_vars = function(self, loc_vars, card)
@@ -232,10 +241,13 @@ local mega = SMODS.Booster({
         name = "Mega Nightfall Pack",
         group_name = "Nightfall Pack",
         text = {
+            -- "Choose {C:attention}#1#{} of up to",
+            -- "{C:attention}#2#{C:femtolabscollection_twilight} Twilight{} cards to be",
+            -- "added to your {C:attention}consumables",
+            -- "{C:inactive}(Must have room)",
             "Choose {C:attention}#1#{} of up to",
-            "{C:attention}#2#{C:femtolabscollection_twilight} Twilight{} cards to be",
-            "added to your {C:attention}consumables",
-            "{C:inactive}(Must have room)",
+            "{C:attention}#2#{C:femtolabscollection_twilight} Twilight{} cards to",
+            "be used immediately",
         }
     },
     config = { extra = 4, choose = 2 },
@@ -244,10 +256,10 @@ local mega = SMODS.Booster({
     discovered = true,
     cost = 8,
     weight = 0.5,
-    draw_hand = false,
+    draw_hand = true,
     kind = "p_flc_twilight",
-    select_card = "consumeables",
-    select_exclusions = {'c_femtoLabsCollection_samsara'}
+    -- select_card = "consumeables",
+    -- select_exclusions = {'c_femtoLabsCollection_samsara'}
 })
 
 mega.loc_vars = function(self, loc_vars, card)
@@ -271,33 +283,33 @@ mega.particles = function(self)
     particles_nightfall()
 end
 
-local buysell = G.UIDEF.use_and_sell_buttons
+-- local buysell = G.UIDEF.use_and_sell_buttons
 
-function G.UIDEF.use_and_sell_buttons(card)
-    local old_sel = booster_obj and booster_obj.select_card
-    if card.ability.set == "m_femtoLabsCollection_twilight" then
-        if booster_obj then booster_obj.select_card = 'consumeables' end
-    end
-    local ret = buysell(card)
-    if booster_obj then booster_obj.select_card = old_sel end
-    return ret
-end
+-- function G.UIDEF.use_and_sell_buttons(card)
+--     local old_sel = booster_obj and booster_obj.select_card
+--     if card.ability.set == "m_femtoLabsCollection_twilight" then
+--         if booster_obj then booster_obj.select_card = 'consumeables' end
+--     end
+--     local ret = buysell(card)
+--     if booster_obj then booster_obj.select_card = old_sel end
+--     return ret
+-- end
 
-local selectableRef = Card.selectable_from_pack
+-- local selectableRef = Card.selectable_from_pack
 
-function Card.selectable_from_pack(card, pack)
-    if card.ability.set == "m_femtoLabsCollection_twilight" then return 'consumeables' else return selectableRef(card, pack) end
-end
+-- function Card.selectable_from_pack(card, pack)
+--     if card.ability.set == "m_femtoLabsCollection_twilight" then return 'consumeables' else return selectableRef(card, pack) end
+-- end
 
-local useRef = G.FUNCS.use_card
-G.FUNCS.use_card = function(e, mute, nosave)
-    local old_sel = booster_obj and booster_obj.select_card
-    if e.config.ref_table.ability.set == "m_femtoLabsCollection_twilight" then
-        if booster_obj then booster_obj.select_card = 'consumeables' end
-    end
-    useRef(e, mute, nosave)
-    if booster_obj then booster_obj.select_card = old_sel end
-end
+-- local useRef = G.FUNCS.use_card
+-- G.FUNCS.use_card = function(e, mute, nosave)
+--     local old_sel = booster_obj and booster_obj.select_card
+--     if e.config.ref_table.ability.set == "m_femtoLabsCollection_twilight" then
+--         if booster_obj then booster_obj.select_card = 'consumeables' end
+--     end
+--     useRef(e, mute, nosave)
+--     if booster_obj then booster_obj.select_card = old_sel end
+-- end
 
 femtoLabsCollection.TwilightCard = SMODS.Consumable:extend {
     set = "m_femtoLabsCollection_twilight",

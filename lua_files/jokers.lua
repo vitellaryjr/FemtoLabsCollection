@@ -210,7 +210,7 @@ local supercollider = SMODS.Joker({
         text = {
 	"If {C:attention}first hand{} of round",
     "is a {C:attention}Pair{}, turn one",
-    "of the cards {C:dark_edition}Negative"
+    "scoring card {C:dark_edition}Negative"
         }
     },
 	rarity = 3,
@@ -235,29 +235,51 @@ supercollider.calculate = function(self, card, context)
     end
 
     if context.cardarea == G.jokers and context.before and G.GAME.current_round.hands_played == 0 and context.scoring_name and context.scoring_name == 'Pair' then
-        for i=1, #context.full_hand do
-            if i ~= #context.full_hand then
-                if context.full_hand[i].base.id == context.full_hand[i+1].base.id then
-                    return {
-                        extra = {focus = context.other_card, func = function()
-                            G.E_MANAGER:add_event(Event({
-                                trigger = 'before',
-                                delay = 1.2,
-                                func = (function()
-                                    card:juice_up()
-                                    if pseudorandom('flc_supercollider') < 0.5 then
-                                        context.full_hand[i]:set_edition({negative = true}, true)
-                                    else
-                                        context.full_hand[i+1]:set_edition({negative = true}, true)
-                                    end
-                                    return true
-                                end)}))
-                        end},
-                        card = context.other_card,
-                    }
-                end
+        -- for i=1, #context.full_hand do
+        --     if i ~= #context.full_hand then
+        --         if context.full_hand[i].base.id == context.full_hand[i+1].base.id then
+        --             return {
+        --                 extra = {focus = context.other_card, func = function()
+        --                     G.E_MANAGER:add_event(Event({
+        --                         trigger = 'before',
+        --                         delay = 1.2,
+        --                         func = (function()
+        --                             card:juice_up()
+        --                             if pseudorandom('flc_supercollider') < 0.5 then
+        --                                 context.full_hand[i]:set_edition({negative = true}, true)
+        --                             else
+        --                                 context.full_hand[i+1]:set_edition({negative = true}, true)
+        --                             end
+        --                             return true
+        --                         end)}))
+        --                 end},
+        --                 card = context.other_card,
+        --             }
+        --         end
+        --     end
+        -- end
+        local valid_cards = {}
+        for _,other_card in ipairs(context.scoring_hand) do
+            if not other_card.edition.negative then
+                table.insert(valid_cards, other_card)
             end
         end
+        if #valid_cards == 0 then return end
+        local choice = pseudorandom_element(valid_cards, 'flc_supercollider')
+        return {
+            extra = {focus = context.other_card, func = function()
+                G.E_MANAGER:add_event(Event({
+                    trigger = 'before',
+                    delay = 1.2,
+                    func = (function()
+                        card:juice_up()
+                        choice:set_edition({negative = true}, true)
+                        return true
+                    end)
+                }))
+            end},
+            card = context.other_card,
+        }
     end
 end
 
@@ -538,7 +560,7 @@ end
 local alloy = SMODS.Joker({
 	name = "flc_Alloy",
 	key = "alloy",
-    config = {extra = 1.25},
+    config = {extra = 1.5},
 	pos = {x = 1, y = 1},
 	loc_txt = { 
         name = 'Banded Iron Formation',
@@ -557,7 +579,7 @@ local alloy = SMODS.Joker({
 })
 
 alloy.loc_vars = function(self, info_queue, card)
-    info_queue[#info_queue+1] = G.P_CENTERS['m_wild']
+    info_queue[#info_queue+1] = G.P_CENTERS['m_stone']
     return {
         vars = {
             card.ability.extra
@@ -1691,15 +1713,15 @@ drill.calculate = function(self, card, context)
 
             local reps = 0
 
-            if pseudorandom('flc_drill_1') < G.GAME.probabilities.normal/card.ability.extra[1] then
+            if SMODS.pseudorandom_probability(card, 'flc_drill_1', 1, card.ability.extra[1]) then
                 reps = reps + 1
             end
 
-            if pseudorandom('flc_drill_2') < G.GAME.probabilities.normal/card.ability.extra[2] then
+            if SMODS.pseudorandom_probability(card, 'flc_drill_2', 1, card.ability.extra[2]) then
                 reps = reps + 1
             end
 
-            if pseudorandom('flc_drill_3') < G.GAME.probabilities.normal/card.ability.extra[3] then
+            if SMODS.pseudorandom_probability(card, 'flc_drill_3', 1, card.ability.extra[3]) then
                 reps = reps + 1
             end
 
